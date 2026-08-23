@@ -102,6 +102,19 @@ def Add_likes(request,pk):
     if request.method == 'POST':
         ...
 
+@api_view(['GET'])
+def Reduce_likes(request,pk):
+    if request.method == 'GET':
+        query = Profile.objects.get(pk=pk)
+        serializer = ProfileSerializer(query)
+        query.reduce_like()
+        query.save()
+        return Response(serializer.data['likes'])
+    if request.method == 'POST':
+        ...
+
+
+
 
 class UserPrefrenc(APIView):
     

@@ -14,16 +14,26 @@ export default function Likes(){
 
     useEffect(()=>{
         const like = axios.get('http://localhost:8000/user/api/v1/profile/1').then(res => setLikes(res.data.likes))
-        const avatar = axios.get('http://localhost:8000/user/api/v1/profile/1').then(res => setImage(res.data.avatar))
+        // const avatar = axios.get('http://localhost:8000/user/api/v1/profile/1').then(res => setImage(res.data.avatar))
         
     },[])
 
 
 
     const like = async function(){
-        const likeCount = await axios.get('http://localhost:8000/user/api/v1/profile/1/likes')
+
+        if (!liked){
+          const likeCount = await axios.get('http://localhost:8000/user/api/v1/profile/1/likes')
+          setLikes(likeCount.data)
+          setLiked(true)
+
+          return
+        }
+
+        const likeCount = await axios.get('http://localhost:8000/user/api/v1/profile/1/reducelikes ')
         setLikes(likeCount.data)
-        setLiked(true)
+        setLiked(false)
+      
 
     }    
 

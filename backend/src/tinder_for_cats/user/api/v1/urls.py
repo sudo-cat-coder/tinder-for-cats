@@ -26,8 +26,12 @@ urlpatterns = [
 
     #profile
     path('profile/<int:pk>' , ProfileUpdate.as_view()),
-    path('profile/<int:pk>/likes' , Add_likes),
     path('profile/' , AllProfile.as_view()),
+
+    #likes
+    path('profile/<int:pk>/likes' , Add_likes),
+    path('profile/<int:pk>/reducelikes' , Reduce_likes),
+
 
     #UserPrefrence
     path('prefrence' , view=UserPrefrenc.as_view())
