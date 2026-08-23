@@ -1,11 +1,13 @@
 
+import profile
+
 from django.http import HttpResponse
 from rest_framework.decorators import api_view
 from rest_framework.status import *
 from rest_framework.authentication import SessionAuthentication
-from ...models import User,Profile
+from ...models import User,Profile,UserPreference
 from rest_framework import permissions, viewsets
-from .serializer import UserSerializer , ProfileSerializer
+from .serializer import UserPreferenceSerialiazer, UserSerializer , ProfileSerializer
 from rest_framework.permissions import IsAuthenticated 
 from rest_framework.views import APIView, Response
 from rest_framework.mixins import RetrieveModelMixin
@@ -99,3 +101,22 @@ def Add_likes(request,pk):
         return Response(serializer.data['likes'])
     if request.method == 'POST':
         ...
+
+
+class UserPrefrenc(APIView):
+    
+    def get(self,request):
+        # profile_query = Profile.objects.get(user=1)
+        query = UserPreference.objects.all()
+
+        serializer = UserPreferenceSerialiazer(query,many=True)
+        # profile_serializer = ProfileSerializer(profile_query)
+        data = {'hobbies':serializer.data}
+        return Response(data)
+
+    def post(self,request):
+        serializer = UserPreferenceSerialiazer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response('error in post request' , status=HTTP_204_NO_CONTENT)

@@ -1,6 +1,5 @@
 from dataclasses import field
 from email.policy import default
-
 from ...models import *
 from rest_framework import serializers
 
@@ -38,13 +37,20 @@ class UserSerializer(serializers.ModelSerializer):
 
     
 
+class UserPreferenceSerialiazer(serializers.ModelSerializer):
+
+    class Meta:
+        model = UserPreference
+        fields = ['profile' , 'hobbies' , 'job' ,'city' , 'country' ]
+
 class ProfileSerializer(serializers.ModelSerializer):
 
     likes = serializers.BigIntegerField(read_only=True)
+    perfrece = UserPreferenceSerialiazer(source='prefrence',read_only=True)
 
     class Meta:
         model = Profile
-        fields = ['user' ,'avatar' , 'name' , 'username' , 'bio' ,'gender' , 'age' , 'likes']
+        fields = ['user' ,'avatar' , 'name' , 'username' , 'bio' ,'gender' , 'age' , 'likes','perfrece']
 
         def validate(self,data):
             ...

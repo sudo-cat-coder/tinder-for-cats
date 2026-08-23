@@ -1,9 +1,8 @@
-from enum import unique
-from operator import truediv
+
 
 from django.db import models
 from django.contrib.auth.models import AbstractUser,AbstractBaseUser ,PermissionsMixin
-from django.db.models import OneToOneField
+from django.db.models import ForeignKey, OneToOneField
 from django.utils.translation import gettext_lazy as _
 from .manager import CustomUserManager
 from django.db.models.signals import post_save , post_delete
@@ -76,7 +75,7 @@ class Profile(models.Model):
 
 
 class UserPreference(models.Model):
-    profile = OneToOneField(Profile, on_delete=models.CASCADE)
+    profile = OneToOneField(Profile, on_delete=models.CASCADE,related_name='prefrence')
     # fav_color = models.CharField(max_length=255)
     hobbies = models.JSONField(default=dict)
     job = models.CharField(blank=True)
@@ -101,3 +100,9 @@ def create_profile(sender, created, instance, **kwargs):
 # @receiver(post_delete, sender=User)
 # def delete_profile(sender , instance , **kwargs):
 #     Profile.objects.get(instance).delete()
+
+
+@receiver(post_save, sender=Profile)
+def create_profile(sender, created, instance, **kwargs):
+    if created:
+        UserPreference.objects.get_or_create(profile=instance)

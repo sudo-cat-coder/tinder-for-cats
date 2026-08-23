@@ -24,9 +24,11 @@ urlpatterns = [
     #sign in
     path('signup' , view=userSignUp.as_view()),
 
-    #profile update
+    #profile
     path('profile/<int:pk>' , ProfileUpdate.as_view()),
     path('profile/<int:pk>/likes' , Add_likes),
     path('profile/' , AllProfile.as_view()),
 
+    #UserPrefrence
+    path('prefrence' , view=UserPrefrenc.as_view())
 ]
