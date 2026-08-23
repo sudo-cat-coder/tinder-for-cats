@@ -9,8 +9,10 @@ class ProfileAdmin(admin.ModelAdmin):
 class UserAdmin(admin.ModelAdmin):
     pass
 
+class UserPrefrenceAdmin(admin.ModelAdmin):
+    pass
 
 
-
+admin.site.register(UserPreference , UserPrefrenceAdmin)
 admin.site.register(Profile, ProfileAdmin)
 admin.site.register(User, UserAdmin)

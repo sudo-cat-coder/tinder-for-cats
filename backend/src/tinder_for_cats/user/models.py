@@ -82,6 +82,9 @@ class UserPreference(models.Model):
     city = models.CharField(blank=True)
     country = models.CharField(blank=True)
 
+    def __str__(self):
+        return str(self.profile.name)
+
 # class Likes(models.Model):
 #     from_profile = models.ForeignKey(Profile,on_delete=models.CASCADE)
 #     to_profile = models.ForeignKey(Profile)
