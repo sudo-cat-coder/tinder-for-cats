@@ -59,7 +59,8 @@ INSTALLED_APPS = [
     'corsheaders',
     'django_extensions',
     # 'rest_framework_simplejwt',
-    'tinder_for_cats.chat'
+    'tinder_for_cats.chat',
+    'tinder_for_cats.match.apps'
 ]
 
 MIDDLEWARE = [

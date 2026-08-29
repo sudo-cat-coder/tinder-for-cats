@@ -118,8 +118,15 @@ def Reduce_likes(request,pk):
 
 class UserPrefrenc(APIView):
     
-    def get(self,request):
+    def get(self,request,id=None):
         # profile_query = Profile.objects.get(user=1)
+        if id is not None:
+            query = UserPreference.objects.get(pk=id)
+            serializer = UserPreferenceSerialiazer(query)
+            # profile_serializer = ProfileSerializer(profile_query)
+            data = {'hobbies':serializer.data}
+            return Response(data)
+
         query = UserPreference.objects.all()
 
         serializer = UserPreferenceSerialiazer(query,many=True)

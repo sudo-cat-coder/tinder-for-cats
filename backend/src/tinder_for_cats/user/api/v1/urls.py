@@ -34,5 +34,6 @@ urlpatterns = [
 
 
     #UserPrefrence
-    path('prefrence' , view=UserPrefrenc.as_view())
+    path('prefrence' , view=UserPrefrenc.as_view()),
+    path('prefrence/<int:id>' , view=UserPrefrenc.as_view()),
 ]

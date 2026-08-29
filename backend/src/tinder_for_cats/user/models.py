@@ -77,7 +77,7 @@ class Profile(models.Model):
 class UserPreference(models.Model):
     profile = OneToOneField(Profile, on_delete=models.CASCADE,related_name='prefrence')
     # fav_color = models.CharField(max_length=255)
-    hobbies = models.JSONField(default=dict)
+    hobbies = models.JSONField(default=dict , blank=True)
     job = models.CharField(blank=True)
     city = models.CharField(blank=True)
     country = models.CharField(blank=True)

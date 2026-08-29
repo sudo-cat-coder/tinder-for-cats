@@ -1,5 +1,6 @@
 from django.contrib.auth.admin import User
 from django.db import models
+# from tinder_for_cats.match.models import *
 
 # Create your models here.
 # class Chats(models.Model):
@@ -9,3 +10,4 @@ from django.db import models
 #     from_user = models.ForeignKey(User)
 #     messgae = models.TextField()
 #     to_user = models.ForeignKey(User)
+#     isMatched = 
