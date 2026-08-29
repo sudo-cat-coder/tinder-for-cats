@@ -95,7 +95,7 @@ class AllProfile(APIView):
 def Add_likes(request,pk):
     if request.method == 'GET':
         query = Profile.objects.get(pk=pk)
-        serializer = ProfileSerializer(query)
+        serializer = ProfileSerializer(query,context={'request':request})
         query.add_like()
         query.save()
         return Response(serializer.data['likes'])
