@@ -75,7 +75,7 @@ class Profile(models.Model):
 
 
 class UserPreference(models.Model):
-    profile = OneToOneField(Profile, on_delete=models.CASCADE,related_name='prefrence')
+    profile = OneToOneField(Profile, on_delete=models.CASCADE,related_name='prefrence',default='an')
     # fav_color = models.CharField(max_length=255)
     hobbies = models.JSONField(default=dict , blank=True)
     job = models.CharField(blank=True)
@@ -83,6 +83,8 @@ class UserPreference(models.Model):
     country = models.CharField(blank=True)
 
     def __str__(self):
+        if self.profile.name == None:
+            return 'unknown'
         return str(self.profile.name)
 
 # class Likes(models.Model):

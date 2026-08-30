@@ -46,11 +46,11 @@ class UserPreferenceSerialiazer(serializers.ModelSerializer):
 class ProfileSerializer(serializers.ModelSerializer):
 
     likes = serializers.BigIntegerField(read_only=True)
-    perfrece = UserPreferenceSerialiazer(source='prefrence',read_only=True)
+    # perfrece = UserPreferenceSerialiazer(source='prefrence',read_only=True)
 
     class Meta:
         model = Profile
-        fields = ['user' ,'avatar' , 'name' , 'username' , 'bio' ,'gender' , 'age' , 'likes','perfrece']
+        fields = ['user' ,'avatar' , 'name' , 'username' , 'bio' ,'gender' , 'age' , 'likes']
 
         def validate(self,data):
             ...
