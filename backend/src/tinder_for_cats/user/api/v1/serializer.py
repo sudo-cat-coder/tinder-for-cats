@@ -51,9 +51,9 @@ class ProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = Profile
         fields = ['user' ,'avatar' , 'name' , 'username' , 'bio' ,'gender' , 'age' , 'likes']
+        read_only_fields = ['user']
 
         def validate(self,data):
             ...
 
-        def update(self,validated_data):
-            ...
+        
