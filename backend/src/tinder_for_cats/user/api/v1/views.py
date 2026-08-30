@@ -1,6 +1,4 @@
 
-import profile
-
 from django.http import HttpResponse
 from rest_framework.decorators import api_view
 from rest_framework.status import *
@@ -14,6 +12,7 @@ from rest_framework.mixins import RetrieveModelMixin
 from tinder_for_cats.user.api.v1 import serializer
 from rest_framework import generics
 from django.shortcuts import get_object_or_404
+from rest_framework.parsers import FileUploadParser
 
 
 
@@ -78,15 +77,11 @@ class ProfileUpdate(generics.RetrieveUpdateAPIView):
     queryset = Profile.objects.all()
     serializer_class = ProfileSerializer
     lookup_field = 'pk'
-
-    def list(self, pk ,request, *args, **kwargs):
-        queryset = Profile.objects.get(pk=pk)
-        serializer = self.serializer_class(queryset,context={'request':request},many=True)
-        return Response(serializer.data)
+    parser_classes = [FileUploadParser]
 
 class AllProfile(APIView):
     def get(self,request):
-        query = Profile.objects.all()
+        query = Profile.objects.all().exclude(user=request.user).order_by('user')
         serializer = ProfileSerializer(query , many=True,context={'request' : request})
         return Response(serializer.data)
 
