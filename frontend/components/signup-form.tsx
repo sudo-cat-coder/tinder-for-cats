@@ -1,45 +1,45 @@
 "use client";
 
-
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import axios from "axios";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { cn } from "@/lib/utils";
+import { useAuth } from "@/lib/auth-context";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Field, FieldGroup, FieldLabel, FieldDescription } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
+export function SignupForm({ className, ...props }: React.ComponentProps<"div">) {
+  const { signup } = useAuth();
+  const router = useRouter();
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
 
-export function SignupForm({
-  className,
-  ...props
-}: 
+    const form = new FormData(e.currentTarget);
+    const email = form.get("email") as string;
+    const password = form.get("password") as string;
+    const password1 = form.get("password1") as string;
 
+    if (password !== password1) {
+      setError("Passwords do not match");
+      setLoading(false);
+      return;
+    }
 
-React.ComponentProps<"div">) {
-  
-  
-  const sendData = async function(event:any){
-    event.preventDefault();
-    const form = new FormData(event.target)
-    const formData = Object.fromEntries(form.entries())
-    
-    const post = await axios.post('http://127.0.0.1:8000/user/api/v1/signup' , formData)
-    
-  }
-  
+    try {
+      await signup(email, password, password1);
+      router.push("/browse");
+    } catch {
+      setError("Registration failed. Email may already be taken.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -51,8 +51,11 @@ React.ComponentProps<"div">) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form action='post' onSubmit={sendData} >
+          <form onSubmit={handleSubmit}>
             <FieldGroup>
+              {error && (
+                <p className="text-sm text-destructive text-center">{error}</p>
+              )}
               <Field>
                 <FieldLabel htmlFor="email">Email</FieldLabel>
                 <Input
@@ -60,20 +63,20 @@ React.ComponentProps<"div">) {
                   type="email"
                   placeholder="m@example.com"
                   name="email"
-                  
+                  required
                 />
               </Field>
               <Field>
                 <Field className="grid grid-cols-2 gap-4">
                   <Field>
                     <FieldLabel htmlFor="password">Password</FieldLabel>
-                    <Input name="password" id="password" type="password"  />
+                    <Input name="password" id="password" type="password" required />
                   </Field>
                   <Field>
                     <FieldLabel htmlFor="confirm-password">
                       Confirm Password
                     </FieldLabel>
-                    <Input name="password1" id="confirm-password" type="password"  />
+                    <Input name="password1" id="confirm-password" type="password" required />
                   </Field>
                 </Field>
                 <FieldDescription>
@@ -81,9 +84,11 @@ React.ComponentProps<"div">) {
                 </FieldDescription>
               </Field>
               <Field>
-                <Button type="submit">Create Account</Button>
+                <Button type="submit" disabled={loading}>
+                  {loading ? "Creating account..." : "Create Account"}
+                </Button>
                 <FieldDescription className="text-center">
-                  Already have an account? <a href="#">Sign in</a>
+                  Already have an account? <a href="/login" className="text-primary hover:underline">Sign in</a>
                 </FieldDescription>
               </Field>
             </FieldGroup>
@@ -91,10 +96,9 @@ React.ComponentProps<"div">) {
         </CardContent>
       </Card>
       <FieldDescription className="px-6 text-center">
-        By clicking continue, you agree to our <a href="#">Terms of Service</a>{" "}
-        and <a href="#">Privacy Policy</a>.
+        By clicking continue, you agree to our <a href="#" className="hover:underline">Terms of Service</a>{" "}
+        and <a href="#" className="hover:underline">Privacy Policy</a>.
       </FieldDescription>
-      
     </div>
-  )
+  );
 }

@@ -1,14 +1,12 @@
-
-import profile
-
 from django.http import HttpResponse
 from rest_framework.decorators import api_view
 from rest_framework.status import *
 from rest_framework.authentication import SessionAuthentication
-from ...models import User,Profile,UserPreference
+from rest_framework.parsers import MultiPartParser, FormParser
+from ...models import User, Profile, UserPreference
 from rest_framework import permissions, viewsets
-from .serializer import UserPreferenceSerialiazer, UserSerializer , ProfileSerializer
-from rest_framework.permissions import IsAuthenticated 
+from .serializer import UserPreferenceSerialiazer, UserSerializer, ProfileSerializer
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.views import APIView, Response
 from rest_framework.mixins import RetrieveModelMixin
 from tinder_for_cats.user.api.v1 import serializer
@@ -16,49 +14,26 @@ from rest_framework import generics
 from django.shortcuts import get_object_or_404
 
 
-
-# class UserViewSet(viewsets.ModelViewSet):
-
-#     queryset = User.objects.all()
-#     serializer_class = UserSerializer
-#     # permission_classes = [permissions.IsAuthenticated]
-    
 class UserAPiView(APIView):
 
-    # authentication_classes = [IsAuthenticated]
     permission_classes = [IsAuthenticated]
 
-    def get(self,request,id=None):
+    def get(self, request, id=None):
         if id is not None:
             user = User.objects.get(id=id)
             serializer = UserSerializer(user)
-            print(self.kwargs)
             return Response(serializer.data)
         user = User.objects.all()
-        serializer = UserSerializer(user,many=True)
-        # print(request.parsers[1])
+        serializer = UserSerializer(user, many=True)
         return Response(serializer.data)
 
 
-# class UserApiView(APIView):
-
-#     def post(self,request):
-#         serializer = UserSerializer(data=request.data)
-#         if serializer.password1 == serializer.password2 and serializer.is_valid():
-#             serializer.save()
-#             return Response(HTTP_201_CREATED)
-
-
-
 class userSignUp(APIView):
-    # queryset = User.objects.all()
-    # permission_classes =[IsAuthenticated]
-    
-    def post(self,request):
+
+    def post(self, request):
         serializer = UserSerializer(data=request.data)
         if serializer.is_valid():
             user = serializer.save()
-            
             return Response({
                 'message': 'User created successfully',
                 'user': {
@@ -66,77 +41,69 @@ class userSignUp(APIView):
                     'email': user.email,
                 }
             }, status=HTTP_201_CREATED)
-        
-        return Response('not okey')
-    
-    def get(self,request):
-        return HttpResponse('hello')
+        return Response(serializer.errors, status=HTTP_400_BAD_REQUEST)
 
+    def get(self, request):
+        return HttpResponse('hello')
 
 
 class ProfileUpdate(generics.RetrieveUpdateAPIView):
     queryset = Profile.objects.all()
     serializer_class = ProfileSerializer
     lookup_field = 'pk'
+    parser_classes = [MultiPartParser, FormParser]
 
-    def list(self, pk ,request, *args, **kwargs):
-        queryset = Profile.objects.get(pk=pk)
-        serializer = self.serializer_class(queryset,context={'request':request},many=True)
-        return Response(serializer.data)
 
 class AllProfile(APIView):
-    def get(self,request):
+    def get(self, request):
         query = Profile.objects.all()
-        serializer = ProfileSerializer(query , many=True,context={'request' : request})
+        serializer = ProfileSerializer(query, many=True, context={'request': request})
         return Response(serializer.data)
 
 
 @api_view(['GET'])
-def Add_likes(request,pk):
-    if request.method == 'GET':
-        query = Profile.objects.get(pk=pk)
-        serializer = ProfileSerializer(query,context={'request':request})
-        query.add_like()
-        query.save()
-        return Response(serializer.data['likes'])
-    if request.method == 'POST':
-        ...
+def Add_likes(request, pk):
+    query = Profile.objects.get(pk=pk)
+    serializer = ProfileSerializer(query, context={'request': request})
+    query.add_like()
+    query.save()
+    return Response(serializer.data['likes'])
+
 
 @api_view(['GET'])
-def Reduce_likes(request,pk):
-    if request.method == 'GET':
-        query = Profile.objects.get(pk=pk)
-        serializer = ProfileSerializer(query)
-        query.reduce_like()
-        query.save()
-        return Response(serializer.data['likes'])
-    if request.method == 'POST':
-        ...
-
-
+def Reduce_likes(request, pk):
+    query = Profile.objects.get(pk=pk)
+    serializer = ProfileSerializer(query)
+    query.reduce_like()
+    query.save()
+    return Response(serializer.data['likes'])
 
 
 class UserPrefrenc(APIView):
-    
-    def get(self,request,id=None):
-        # profile_query = Profile.objects.get(user=1)
+
+    def get(self, request, id=None):
         if id is not None:
             query = UserPreference.objects.get(pk=id)
             serializer = UserPreferenceSerialiazer(query)
-            # profile_serializer = ProfileSerializer(profile_query)
-            data = {'hobbies':serializer.data}
-            return Response(data)
+            return Response(serializer.data)
 
         query = UserPreference.objects.all()
+        serializer = UserPreferenceSerialiazer(query, many=True)
+        return Response(serializer.data)
 
-        serializer = UserPreferenceSerialiazer(query,many=True)
-        # profile_serializer = ProfileSerializer(profile_query)
-        data = {'hobbies':serializer.data}
-        return Response(data)
-
-    def post(self,request):
+    def post(self, request):
         serializer = UserPreferenceSerialiazer(data=request.data)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)
-        return Response('error in post request' , status=HTTP_204_NO_CONTENT)
+        return Response(serializer.errors, status=HTTP_400_BAD_REQUEST)
+
+    def put(self, request, id=None):
+        if id is None:
+            return Response({'error': 'id is required for update'}, status=HTTP_400_BAD_REQUEST)
+        query = UserPreference.objects.get(pk=id)
+        serializer = UserPreferenceSerialiazer(query, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=HTTP_400_BAD_REQUEST)

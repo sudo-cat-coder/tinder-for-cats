@@ -1,20 +1,20 @@
 'use client' ;
 
 import { useEffect , useState } from "react";
-import axios from "axios";
+import { getAllProfiles, type ProfileData } from "@/lib/api";
 import ProfileCard from "./ProfileCard";
 
 
-export default function Pofile(){
-    const [profile , setProfile] = useState([])
+export default function Profile(){
+    const [profiles , setProfiles] = useState<ProfileData[]>([])
 
-    useEffect(() => {axios.get('http://localhost:8000/user/api/v1/profile').then((res) => {setProfile(res.data) ;console.log(res.data)} ) } , [])
+    useEffect(() => { getAllProfiles().then(setProfiles).catch(console.error) }, [])
 
   return (
     <div className="min-h-screen bg-gray-100 p-8">
       <div className="flex flex-wrap justify-center gap-6">
-        {profile.map((profile) => (
-          <ProfileCard key={profile.user} user={profile} />
+        {profiles.map((p) => (
+          <ProfileCard key={p.user} profile={p} showActions={false} />
         ))}
       </div>
     </div>

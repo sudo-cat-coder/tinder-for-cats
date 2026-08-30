@@ -46,14 +46,23 @@ class UserPreferenceSerialiazer(serializers.ModelSerializer):
 class ProfileSerializer(serializers.ModelSerializer):
 
     likes = serializers.BigIntegerField(read_only=True)
-    # perfrece = UserPreferenceSerialiazer(source='prefrence',read_only=True)
 
     class Meta:
         model = Profile
-        fields = ['user' ,'avatar' , 'name' , 'username' , 'bio' ,'gender' , 'age' , 'likes']
+        fields = ['user', 'avatar', 'name', 'username', 'bio', 'gender', 'age', 'likes']
+        read_only_fields = ['user', 'likes']
 
-        def validate(self,data):
-            ...
+    def validate_username(self, value):
+        if value:
+            qs = Profile.objects.filter(username=value)
+            if self.instance:
+                qs = qs.exclude(pk=self.instance.pk)
+            if qs.exists():
+                raise serializers.ValidationError('This username is already taken.')
+        return value
 
-        def update(self,validated_data):
-            ...
+    def update(self, instance, validated_data):
+        for attr, value in validated_data.items():
+            setattr(instance, attr, value)
+        instance.save()
+        return instance

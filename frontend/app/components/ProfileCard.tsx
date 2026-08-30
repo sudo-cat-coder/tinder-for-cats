@@ -1,61 +1,75 @@
-import React from 'react';
+"use client";
 
-// نوع داده برای هر کاربر
-interface User {
-  user: number;
-  avatar: string;
-  name: string;
-  username?: string;
-  bio?: string;
-  gender?: string; // 'MALE' | 'FEMALE' | 'NONE'
-  age?: number;
-  likes?: number;
+import { Heart, X, MapPin } from "lucide-react";
+import type { ProfileData } from "@/lib/api";
+
+interface ProfileCardProps {
+  profile: ProfileData;
+  onLike?: () => void;
+  onPass?: () => void;
+  showActions?: boolean;
 }
 
-// کامپوننت کارت خالی (هر بار فقط یک آیتم را می‌گیرد)
-const ProfileCard: React.FC<{ user: User }> = ({ user }) => {
-  const getGenderInfo = (gender?: string) => {
-    if (!gender || gender === 'NONE') return null;
-    return gender === 'MALE' 
-      ? { icon: '👨', label: 'مرد' } 
-      : { icon: '👩', label: 'زن' };
-  };
-
-  const genderInfo = getGenderInfo(user.gender);
+export default function ProfileCard({ profile, onLike, onPass, showActions = true }: ProfileCardProps) {
+  const genderEmoji = profile.gender === "MALE" ? "♂" : profile.gender === "FEMALE" ? "♀" : "";
 
   return (
-    <div className="w-64 bg-white rounded-2xl shadow-lg overflow-hidden p-5 transition-transform hover:scale-105 duration-200 border border-gray-100">
-      <div className="flex flex-col items-center">
-        {/* آواتار */}
-        <img
-          className="h-20 w-20 rounded-full object-cover border-4 border-indigo-300"
-          src={user.avatar}
-          alt={user.name}
-        />
+    <div className="relative w-full max-w-sm mx-auto overflow-hidden rounded-3xl bg-card shadow-xl ring-1 ring-foreground/10">
+      {/* Avatar */}
+      <div className="relative aspect-[3/4] overflow-hidden">
+        {profile.avatar ? (
+          <img
+            src={profile.avatar}
+            alt={profile.name || "Cat"}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-pink-100 to-purple-100">
+            <span className="text-8xl">🐱</span>
+          </div>
+        )}
 
-        {/* نام و شماره */}
-        <h3 className="mt-3 text-lg font-bold text-gray-800">{user.name}</h3>
-        <p className="text-xs text-gray-400">#{user.user}</p>
+        {/* Gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
-        {/* نام کاربری و بیو (اگر خالی بود نمایش نمی‌دهد) */}
-        {user.username && <p className="text-gray-500 text-sm mt-1">@{user.username}</p>}
-        {user.bio && <p className="text-gray-600 text-center text-xs mt-1 line-clamp-2">{user.bio}</p>}
-
-        {/* اطلاعات پایینی (سن، جنسیت، لایک) */}
-        <div className="mt-3 flex flex-wrap justify-center gap-3 text-gray-600 text-sm">
-          {user.age !== undefined && (
-            <span>🎂 {user.age} سال</span>
+        {/* Profile info at bottom */}
+        <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
+          <div className="flex items-baseline gap-2">
+            <h2 className="text-2xl font-bold">{profile.name || "Anonymous Cat"}</h2>
+            {profile.age && <span className="text-lg opacity-80">{profile.age}</span>}
+            {genderEmoji && <span className="text-lg opacity-80">{genderEmoji}</span>}
+          </div>
+          {profile.username && (
+            <p className="text-sm opacity-70">@{profile.username}</p>
           )}
-          {genderInfo && (
-            <span>{genderInfo.icon} {genderInfo.label}</span>
+          {profile.bio && (
+            <p className="mt-1 text-sm opacity-80 line-clamp-2">{profile.bio}</p>
           )}
-          {user.likes !== undefined && (
-            <span>❤️ {user.likes}</span>
-          )}
+          <div className="mt-2 flex items-center gap-3 text-xs opacity-60">
+            <span className="flex items-center gap-1">
+              <Heart className="size-3" /> {profile.likes}
+            </span>
+          </div>
         </div>
       </div>
+
+      {/* Action buttons */}
+      {showActions && (
+        <div className="flex items-center justify-center gap-6 p-4">
+          <button
+            onClick={onPass}
+            className="flex size-14 items-center justify-center rounded-full bg-white shadow-md transition-all hover:scale-110 hover:shadow-lg active:scale-95"
+          >
+            <X className="size-7 text-red-400" />
+          </button>
+          <button
+            onClick={onLike}
+            className="flex size-16 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-red-500 shadow-md transition-all hover:scale-110 hover:shadow-lg active:scale-95"
+          >
+            <Heart className="size-8 text-white" />
+          </button>
+        </div>
+      )}
     </div>
   );
-};
-
-export default ProfileCard;
+}
