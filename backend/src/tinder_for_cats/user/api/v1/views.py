@@ -13,6 +13,7 @@ from tinder_for_cats.user.api.v1 import serializer
 from rest_framework import generics
 from django.shortcuts import get_object_or_404
 from rest_framework.parsers import FileUploadParser
+from rest_framework_simplejwt.authentication import JWTAuthentication
 
 
 
@@ -77,11 +78,19 @@ class ProfileUpdate(generics.RetrieveUpdateAPIView):
     queryset = Profile.objects.all()
     serializer_class = ProfileSerializer
     lookup_field = 'pk'
-    parser_classes = [FileUploadParser]
+    # parser_classes = [FileUploadParser]
+    # permission_classes = [IsAuthenticated]
+    allowed_methods = ['GET', 'PUT']
+    
 
 class AllProfile(APIView):
+    permission_classes = [IsAuthenticated]
+    authentication_classes = [JWTAuthentication]
+    
     def get(self,request):
         query = Profile.objects.all().exclude(user=request.user).order_by('user')
+        # query = Profile.objects.all()
+        print(request.user.profile.prefrence.city)
         serializer = ProfileSerializer(query , many=True,context={'request' : request})
         return Response(serializer.data)
 
@@ -105,8 +114,6 @@ def Reduce_likes(request,pk):
         query.reduce_like()
         query.save()
         return Response(serializer.data['likes'])
-    if request.method == 'POST':
-        ...
 
 
 

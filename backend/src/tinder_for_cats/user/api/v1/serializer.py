@@ -55,5 +55,9 @@ class ProfileSerializer(serializers.ModelSerializer):
 
         def validate(self,data):
             ...
+        def validate_username(self,data):
+            if Profile.objects.filter(username=data).exists():
+                raise serializers.ValidationError('username already exists')
+            return data
 
         

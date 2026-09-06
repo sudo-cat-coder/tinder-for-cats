@@ -8,7 +8,9 @@ import ProfileCard from "./ProfileCard";
 export default function Pofile(){
     const [profile , setProfile] = useState([])
 
-    useEffect(() => {axios.get('http://localhost:8000/user/api/v1/profile').then((res) => {setProfile(res.data) ;console.log(res.data)} ) } , [])
+    useEffect(() => {axios.get('http://localhost:8000/user/api/v1/profile' , 
+      { headers: { 'Authorization': `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg4Njk5NTU1LCJpYXQiOjE3ODg2OTkyNTUsImp0aSI6ImVlYWFkNmZkYmNiOTQ3NGRiMjhiZTRiODNhOWM5NzA3IiwidXNlcl9pZCI6IjEifQ.lfnCAhF43FzrgNfxJQ_KToLhH7ZtBTtEtMP_xaHR2Kc` }})
+    .then((res) => {setProfile(res.data) ;console.log(res.data)} ) } , [])
 
   return (
     <div className="min-h-screen bg-gray-100 p-8">

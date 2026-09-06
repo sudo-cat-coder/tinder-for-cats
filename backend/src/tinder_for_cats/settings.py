@@ -81,9 +81,17 @@ REST_FRAMEWORK = {
     # or allow read-only access for unauthenticated users.
     "DEFAULT_PERMISSION_CLASSES": [
         # "rest_framework.permissions.DjangoModelPermissions"
-        # 'rest_framework_simplejwt.authentication.JWTAuthentication'
+        'rest_framework_simplejwt.authentication.JWTAuthentication'
     ]
 }
+
+
+
+# SIMPLE_JWT = {
+#   # It will work instead of the default serializer(TokenObtainPairSerializer).
+#   "TOKEN_OBTAIN_SERIALIZER": "tinder_for_cats.user.views.MyTokenObtainPairSerializer",
+#   # ...
+# }
 
 ROOT_URLCONF = 'tinder_for_cats.urls'
 
