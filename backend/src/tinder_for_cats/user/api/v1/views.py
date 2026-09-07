@@ -1,7 +1,7 @@
-
+from functools import partial
+import profile
+from django.contrib.contenttypes.fields import GenericRel
 from django.http import HttpResponse
-import rest_framework
-import rest_framework.authentication
 from rest_framework.decorators import api_view
 from rest_framework.status import *
 from rest_framework.authentication import SessionAuthentication
@@ -17,7 +17,7 @@ from django.shortcuts import get_object_or_404
 from rest_framework.parsers import FileUploadParser
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework.throttling import UserRateThrottle ,AnonRateThrottle
-
+from rest_framework.renderers import JSONRenderer, BrowsableAPIRenderer
 
 
 
@@ -78,13 +78,14 @@ class userSignUp(APIView):
 
 
 
-class ProfileUpdate(generics.RetrieveUpdateAPIView):
-    queryset = Profile.objects.all()
+class ProfileGetAndUpdate(generics.RetrieveUpdateAPIView):
+    permission_classes = [IsAuthenticated]
+    authentication_classes = [JWTAuthentication, SessionAuthentication]
     serializer_class = ProfileSerializer
-    lookup_field = 'pk'
-    # parser_classes = [FileUploadParser]
-    # permission_classes = [IsAuthenticated]
-    allowed_methods = ['GET', 'PUT']
+
+    def get_object(self):
+        return Profile.objects.get(user=self.request.user)
+
     
 
 class AllProfile(APIView):

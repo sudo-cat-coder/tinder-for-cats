@@ -25,7 +25,7 @@ urlpatterns = [
     path('signup' , view=userSignUp.as_view()),
 
     #profile
-    path('profile/<int:pk>' , ProfileUpdate.as_view()),
+    path('my-profile' , ProfileGetAndUpdate.as_view()),
     path('profile/' , AllProfile.as_view()),
 
     #likes
