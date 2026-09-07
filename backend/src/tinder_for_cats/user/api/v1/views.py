@@ -1,5 +1,7 @@
 
 from django.http import HttpResponse
+import rest_framework
+import rest_framework.authentication
 from rest_framework.decorators import api_view
 from rest_framework.status import *
 from rest_framework.authentication import SessionAuthentication
@@ -14,6 +16,8 @@ from rest_framework import generics
 from django.shortcuts import get_object_or_404
 from rest_framework.parsers import FileUploadParser
 from rest_framework_simplejwt.authentication import JWTAuthentication
+from rest_framework.throttling import UserRateThrottle ,AnonRateThrottle
+
 
 
 
@@ -84,15 +88,19 @@ class ProfileUpdate(generics.RetrieveUpdateAPIView):
     
 
 class AllProfile(APIView):
-    permission_classes = [IsAuthenticated]
-    authentication_classes = [JWTAuthentication]
+    # permission_classes = [IsAuthenticated ,]
+    # authentication_classes = [JWTAuthentication]
+    throttle_classes = [UserRateThrottle ,AnonRateThrottle]
     
     def get(self,request):
-        query = Profile.objects.all().exclude(user=request.user).order_by('user')
-        # query = Profile.objects.all()
-        print(request.user.profile.prefrence.city)
-        serializer = ProfileSerializer(query , many=True,context={'request' : request})
-        return Response(serializer.data)
+        # if request.auth is not None :
+        
+            # query = Profile.objects.all().exclude(user=request.user).order_by('user')
+            query = Profile.objects.all()
+            serializer = ProfileSerializer(query , many=True,context={'request' : request})
+            print(request.user)
+            return Response(serializer.data)
+        # return Response({'message' : 'request not auth'} , status=HTTP_401_UNAUTHORIZED)
 
 
 @api_view(['GET'])
@@ -142,3 +150,6 @@ class UserPrefrenc(APIView):
             serializer.save()
             return Response(serializer.data)
         return Response('error in post request' , status=HTTP_204_NO_CONTENT)
+
+
+

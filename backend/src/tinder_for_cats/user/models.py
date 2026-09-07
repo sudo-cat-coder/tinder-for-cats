@@ -87,13 +87,6 @@ class UserPreference(models.Model):
             return 'unknown'
         return str(self.profile.name)
 
-# class Likes(models.Model):
-#     from_profile = models.ForeignKey(Profile,on_delete=models.CASCADE)
-#     to_profile = models.ForeignKey(Profile)
-#     like = models.BooleanField(default=False)
-
-    # class Meta:
-    #     unique_together = ('from_profile' , 'to_profile')
 
 
 
