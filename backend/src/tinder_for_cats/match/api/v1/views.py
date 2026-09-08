@@ -8,7 +8,16 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework.authentication import SessionAuthentication
 
 
-class Matched(generics.CreateAPIView):
+class Matched(generics.ListCreateAPIView):
     permission_classes = [IsAuthenticated]
     authentication_classes = [JWTAuthentication, SessionAuthentication]
     serializer_class = MatchSerialzer
+    queryset = Match.objects.all()
+    
+    def get_object(self):
+        
+        return Match.objects.get(profile1__user=self.request.user)
+    def get(self,request):
+        query = Match.objects.all()
+        serializers = MatchSerialzer(query , many=True)
+        return Response(serializers.data)
