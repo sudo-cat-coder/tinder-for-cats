@@ -1,19 +1,14 @@
-
+from rest_framework import generics
 from rest_framework.status import *
-
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
 from .serializer import *
-from rest_framework.views import APIView , Response
 from ...models import Match
+from rest_framework_simplejwt.authentication import JWTAuthentication
+from rest_framework.authentication import SessionAuthentication
 
-class Matched(APIView):
 
-    def post(self,request):
-        query = Match.objects.get(profile1=request.user)
-        serializers = MatchSerialzer(query , data=request.data)
-        if request.user.is_anonymos:
-            return Response({'message' : 'u r anon'})
-        if serializers.is_valid():
-            # serializers.initial_data['isMatched'] = True
-            serializers.save()
-            return Response(serializers.data , status=HTTP_201_CREATED)
-        return Response(serializers.errors , HTTP_510_NOT_EXTENDED)
+class Matched(generics.CreateAPIView):
+    permission_classes = [IsAuthenticated]
+    authentication_classes = [JWTAuthentication, SessionAuthentication]
+    serializer_class = MatchSerialzer
