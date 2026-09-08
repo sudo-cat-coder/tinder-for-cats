@@ -9,7 +9,7 @@ export default function Pofile(){
     const [profile , setProfile] = useState([])
 
     useEffect(() => {axios.get('http://localhost:8000/user/api/v1/profile' , 
-      { headers: { 'Authorization': `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg4Nzg4NDE2LCJpYXQiOjE3ODg3ODgxMTYsImp0aSI6ImY4MWQzNzljNGE2MzRlZWI5MWUyNzU1NTdlZDQyNzY1IiwidXNlcl9pZCI6IjEifQ.WvMzFwMcuu4LeOcpFapNk0MVGc14LyvewKw4wuYYZCk` }})
+      { headers: { 'Authorization': `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg4ODY1ODIwLCJpYXQiOjE3ODg4NjU1MjAsImp0aSI6IjAyMTkxNTg5ODgwMTRlYWNiNjAwYWVlOWRkY2I3MzdiIiwidXNlcl9pZCI6IjEifQ.u_TFZLU1o8F2p_nKm2N_oVRJzPNBH0rQW8SbcYd0wh4` }})
     .then((res) => {setProfile(res.data) ;console.log(res.data)} ) } , [])
 
   return (
