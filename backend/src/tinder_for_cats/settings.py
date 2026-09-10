@@ -9,6 +9,7 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
+from datetime import timedelta
 
 from pathlib import Path
 
@@ -85,7 +86,7 @@ REST_FRAMEWORK = {
         
     ],
     'DEFAULT_THROTTLE_RATES': {
-        'anon': '10/d',
+        'anon': '5/d',
         'user': '1000/day'
     },
     'DEFAULT_THROTTLE_CLASSES': [
@@ -93,17 +94,13 @@ REST_FRAMEWORK = {
         'rest_framework.throttling.UserRateThrottle',
     ],
 }
+SIMPLE_JWT ={
+    "ALGORITHM": "HS256",
+    "ACCESS_TOKEN_LIFETIME": timedelta(days=365),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=365),
+}
 
 
-
-
-
-
-# SIMPLE_JWT = {
-#   # It will work instead of the default serializer(TokenObtainPairSerializer).
-#   "TOKEN_OBTAIN_SERIALIZER": "tinder_for_cats.user.views.MyTokenObtainPairSerializer",
-#   # ...
-# }
 
 ROOT_URLCONF = 'tinder_for_cats.urls'
 

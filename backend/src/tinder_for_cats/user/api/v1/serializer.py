@@ -21,7 +21,7 @@ class UserSerializer(serializers.ModelSerializer):
 
     def validate(self, data):
         if data['password'] != data['password1']:
-            raise serializers.ValidationError('password dosnt match')
+            raise serializers.ValidationError("password dosn't match")
         return data
 
     def create(self, validated_data):

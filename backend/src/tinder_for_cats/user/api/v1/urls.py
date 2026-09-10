@@ -22,7 +22,7 @@ urlpatterns = [
     path('<int:id>/', UserAPiView.as_view(), name='user-detail'),
 
     #sign in
-    path('signup' , view=userSignUp.as_view()),
+    path('signup' , view=UserSignUp.as_view()),
 
     #profile
     path('my-profile' , ProfileGetAndUpdate.as_view()),

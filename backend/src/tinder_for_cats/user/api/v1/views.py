@@ -8,7 +8,7 @@ from rest_framework.authentication import SessionAuthentication
 from ...models import User,Profile,UserPreference
 from rest_framework import permissions, viewsets
 from .serializer import UserPreferenceSerialiazer, UserSerializer , ProfileSerializer
-from rest_framework.permissions import IsAuthenticated 
+from rest_framework.permissions import IsAuthenticated ,AllowAny
 from rest_framework.views import APIView, Response
 from rest_framework.mixins import RetrieveModelMixin
 from tinder_for_cats.user.api.v1 import serializer
@@ -18,6 +18,7 @@ from rest_framework.parsers import FileUploadParser
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework.throttling import UserRateThrottle ,AnonRateThrottle
 from rest_framework.renderers import JSONRenderer, BrowsableAPIRenderer
+from rest_framework_simplejwt.tokens import RefreshToken
 
 
 
@@ -44,34 +45,28 @@ class UserAPiView(APIView):
         return Response(serializer.data)
 
 
-# class UserApiView(APIView):
 
-#     def post(self,request):
-#         serializer = UserSerializer(data=request.data)
-#         if serializer.password1 == serializer.password2 and serializer.is_valid():
-#             serializer.save()
-#             return Response(HTTP_201_CREATED)
-
-
-
-class userSignUp(APIView):
+class UserSignUp(APIView):
     # queryset = User.objects.all()
-    # permission_classes =[IsAuthenticated]
+    permission_classes = [AllowAny]
+    throttle_classes = [AnonRateThrottle]
     
     def post(self,request):
         serializer = UserSerializer(data=request.data)
         if serializer.is_valid():
             user = serializer.save()
+            refresh = RefreshToken.for_user(user=user)
             
             return Response({
                 'message': 'User created successfully',
                 'user': {
-                    'id': user.id,
                     'email': user.email,
+                    'refresh':str(refresh),
+                    'access':str(refresh.access_token)
                 }
             }, status=HTTP_201_CREATED)
         
-        return Response('not okey')
+        return Response({'message' : 'user created once'})
     
     def get(self,request):
         return HttpResponse('hello')
