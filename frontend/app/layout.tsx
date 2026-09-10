@@ -1,4 +1,4 @@
-
+'use clinet';
 
 
 import type { Metadata } from "next";
@@ -9,6 +9,7 @@ import Signup from './components/Signup'
 import Likes from "./components/Like";
 import Profile from './components/Profile'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ProfileSetting from './components/ProfileSetting'
 
 
 const geistSans = Geist({
@@ -30,7 +31,9 @@ export default function RootLayout() {
   return (
 <html>
   <body>
-    <Profile />
+    {/* <Profile /> */}
+    <ProfileSetting />
+    {/* <Signup /> */}
   </body>
 </html>    
   );

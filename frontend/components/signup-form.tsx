@@ -19,7 +19,7 @@ import {
 import { Input } from "@/components/ui/input"
 import axios from "axios";
 import { useState } from "react";
-
+import { SignUp } from "@/lib/apis";
 
 
 export function SignupForm({
@@ -28,17 +28,9 @@ export function SignupForm({
 }: 
 
 
+
 React.ComponentProps<"div">) {
   
-  
-  const sendData = async function(event:any){
-    event.preventDefault();
-    const form = new FormData(event.target)
-    const formData = Object.fromEntries(form.entries())
-    
-    const post = await axios.post('http://127.0.0.1:8000/user/api/v1/signup' , formData)
-    
-  }
   
 
   return (
@@ -51,7 +43,7 @@ React.ComponentProps<"div">) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form action='post' onSubmit={sendData} >
+          <form action='post' onSubmit={SignUp} >
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="email">Email</FieldLabel>
