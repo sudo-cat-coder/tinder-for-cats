@@ -26,7 +26,7 @@ export async function SignUp(event:any){
     const form = new FormData(event.target)
     const formData = Object.fromEntries(form.entries())
     
-    const post = (await axios.post('http://127.0.0.1:8000/user/api/v1/signup' , formData))
+    const post = (await axios.post(`${API_URL_USER}signup` , formData))
     console.log(post.data.user.access)
     localStorage.setItem('access' , post.data.user.access)
     localStorage.setItem('refresh' , post.data.user.refresh)
