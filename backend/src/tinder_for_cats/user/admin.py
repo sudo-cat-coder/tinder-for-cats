@@ -3,7 +3,10 @@ from .models import *
 # Register your models here.
 
 class ProfileAdmin(admin.ModelAdmin):
-    fields = [ 'user' , 'name' , 'gender']
+    
+    fields = [ 'user'  ,  'gender']
+
+    
 
 
 class UserAdmin(admin.ModelAdmin):

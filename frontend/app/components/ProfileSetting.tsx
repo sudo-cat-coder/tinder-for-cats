@@ -5,37 +5,58 @@
 //     dataImage: string;
 //     name: string;
 // }
-import { ProfileSetting} from "@/lib/apis";
+import { ProfileSetting , EditProfile} from "@/lib/apis";
 import { Spinner } from "@/components/ui/spinner"
 import { Ingrid_Darling } from "next/font/google";
 import Image from "next/image";
+import { useState } from "react";
+
 
 
 export default function ProfileSettingsPage() {
     
     const [data , loding] = ProfileSetting();
+    const [disable , setDisable] = useState(true)
     
-    console.log(data)
+    // console.log(data)
 
     if (loding){
         return (<Spinner />)
     }
+    if (disable){
+      console.log('hello') 
+    }
     
 
     return <div>
-      <h1>{data?.name || "No name"}</h1>
+        <button onClick={() => setDisable(!disable)}>{disable ? "edit" : 'finished'}</button> <br />
+      <form action="put" onSubmit={EditProfile}>
+        <input
+  name="name"
+  disabled={disable}
+  defaultValue={data?.name || ""}
+/>
 
-      <p>Username: {data?.username || "No username"}</p>
-      <p>Bio: {data?.bio || "No bio"}</p>
-      <p>Gender: {data?.gender}</p>
-      <p>Age: {data?.age}</p>
-      <p>Likes: {data?.likes}</p>
+<input
+  name="username"
+  disabled={disable}
+  defaultValue={data?.username || ""}
+/>
 
-      {data?.avatar ? (
-        <img src={data?.avatar} alt="data avatar" />
-      ) : (
-        <Image width={80} height={30} src="/home/cat/Documents/tinder-for-cats/asset/picture/profile default.webp" alt="data avatar" />
-      )}
+<input
+  name="age"
+  type="number"
+  disabled={disable}
+  defaultValue={data?.age || ""}
+/>
+
+<input
+  name="gender"
+  disabled={disable}
+  defaultValue={data?.gender || ""}
+/>
+        <button type="submit" className={disable ? "invisible" : 'visible' }>{!disable && 'finished' }</button>
+      </form>
     </div>
  
 }

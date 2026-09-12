@@ -46,11 +46,21 @@ React.ComponentProps<"div">) {
           <form action='post' onSubmit={SignUp} >
             <FieldGroup>
               <Field>
+                <FieldLabel htmlFor="name">Name</FieldLabel>
+                <Input
+                  id="name"
+                  type="text"
+                  placeholder="you'r name"
+                  name="name"
+                  
+                />
+              </Field>
+              <Field>
                 <FieldLabel htmlFor="email">Email</FieldLabel>
                 <Input
                   id="email"
                   type="email"
-                  placeholder="m@example.com"
+                  placeholder="example@example.com"
                   name="email"
                   
                 />

@@ -26,6 +26,7 @@ from datetime import datetime
 class User (AbstractBaseUser , PermissionsMixin):
     id = models.BigAutoField(primary_key=True)
     email = models.EmailField(_('email address'),unique=True)
+    name = models.CharField(max_length=255 , default='unkown',null=True)
     # username = models.CharField(max_length=255 , unique=True)
     password = models.CharField(max_length=255 , verbose_name='password')
     data_joined = models.DateTimeField(auto_now_add=True)
@@ -34,7 +35,7 @@ class User (AbstractBaseUser , PermissionsMixin):
     is_staff = models.BooleanField(default=False)
 
     USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = []
+    REQUIRED_FIELDS = ['name']
 
     objects = CustomUserManager()
 
@@ -56,7 +57,6 @@ class Profile(models.Model):
 
     user = models.OneToOneField(User,on_delete=models.CASCADE)
     avatar = models.ImageField(upload_to='avatar/' ,blank=True,null=True)
-    name = models.CharField(max_length=255 , null=True , blank=True )
     username = models.CharField( null=True , blank=True ,max_length=255 , unique=True)
     bio = models.TextField(blank=True)
     gender = models.CharField(choices=GENDER , default=NONE)
@@ -65,7 +65,7 @@ class Profile(models.Model):
 
 
     def __str__(self):
-        return str(self.name)
+        return str(self.user.name)
 
     def add_like(self):
         self.likes += 1

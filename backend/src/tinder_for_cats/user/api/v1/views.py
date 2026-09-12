@@ -76,12 +76,15 @@ class UserSignUp(APIView):
 class ProfileGetAndUpdate(generics.RetrieveUpdateAPIView):
     permission_classes = [IsAuthenticated]
     authentication_classes = [JWTAuthentication, SessionAuthentication]
-    serializer_class = ProfileSerializer
+    # serializer_class = ProfileSerializer
     
-
+    
     def get_object(self):
         return Profile.objects.get(user=self.request.user)
-
+    
+    def get_serializer(self, *args, **kwargs):
+        kwargs['partial'] = True
+        return ProfileSerializer(*args, **kwargs)
     
 
 class AllProfile(APIView):
@@ -93,6 +96,7 @@ class AllProfile(APIView):
         # if request.auth is not None :
         query = Profile.objects.all().exclude(user=request.user).order_by('user')
         # query = Profile.objects.all()
+        
         serializer = ProfileSerializer(query , many=True,context={'request' : request})
         
         return Response(serializer.data)
