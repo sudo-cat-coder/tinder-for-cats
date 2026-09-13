@@ -14,10 +14,18 @@ class Matched(generics.ListCreateAPIView):
     serializer_class = MatchSerialzer
     queryset = Match.objects.all()
     
+    
     def get_object(self):
         
-        return Match.objects.get(profile1__user=self.request.user)
+        return Match.objects.all().exclude(profile1__user=self.request.user)
     def get(self,request):
         query = Match.objects.all()
         serializers = MatchSerialzer(query , many=True)
         return Response(serializers.data)
+    
+    def post(self,request):
+        query = Match.objects.get_or_create(profile1=request.data['profile1'])
+        serializer = MatchSerialzer(query , data=request.data , partial=True )
+        if serializer.is_valid():
+            serializer.save()
+        return Response(serializer.data)

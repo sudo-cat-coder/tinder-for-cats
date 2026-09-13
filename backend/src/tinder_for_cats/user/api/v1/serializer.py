@@ -55,11 +55,12 @@ class ProfileSerializer(serializers.ModelSerializer):
         model = Profile
         fields = ['user' ,'avatar' , 'name' , 'username' , 'bio' ,'gender' , 'age' , 'likes']
         read_only_fields = ['user']
-
+    
 
     def validate_username(self,value):
-        if Profile.objects.filter(username=value).exists():
+        if Profile.objects.filter(username=value).exclude(pk=self.instance.pk).exists():
             raise serializers.ValidationError('username already exists')
+        
         return value
     
     def update(self, instance, validated_data):
@@ -68,7 +69,6 @@ class ProfileSerializer(serializers.ModelSerializer):
         if 'name' in user_data:
             instance.user.name = user_data['name']
             instance.user.save(update_fields=['name'])
-
         return super().update(instance, validated_data)
 
         

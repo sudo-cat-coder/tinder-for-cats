@@ -2,6 +2,7 @@
 import profile
 from django.contrib.contenttypes.fields import GenericRel
 from django.http import HttpResponse
+from django.template.base import kwarg_re
 from rest_framework.decorators import api_view
 from rest_framework.status import *
 from rest_framework.authentication import SessionAuthentication
@@ -19,7 +20,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework.throttling import UserRateThrottle ,AnonRateThrottle
 from rest_framework.renderers import JSONRenderer, BrowsableAPIRenderer
 from rest_framework_simplejwt.tokens import RefreshToken
-
+from rest_framework.parsers import MultiPartParser, FormParser
 
 
 # class UserViewSet(viewsets.ModelViewSet):
@@ -77,6 +78,7 @@ class ProfileGetAndUpdate(generics.RetrieveUpdateAPIView):
     permission_classes = [IsAuthenticated]
     authentication_classes = [JWTAuthentication, SessionAuthentication]
     # serializer_class = ProfileSerializer
+    # parser_classes = [MultiPartParser, FormParser]
     
     
     def get_object(self):
@@ -84,6 +86,7 @@ class ProfileGetAndUpdate(generics.RetrieveUpdateAPIView):
     
     def get_serializer(self, *args, **kwargs):
         kwargs['partial'] = True
+        kwargs['context'] = {"request": self.request}
         return ProfileSerializer(*args, **kwargs)
     
 

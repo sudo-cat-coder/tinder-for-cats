@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from datetime import timedelta
 
 from pathlib import Path
+import datetime
 
 from django.conf.global_settings import MEDIA_ROOT, MEDIA_URL, STATIC_ROOT
 
@@ -44,10 +45,16 @@ CORS_ALLOWED_ORIGINS = [
     'http://localhost:3000'
 ]
 
+#i think it's important
+APPEND_SLASH=False
 
+
+
+ASGI_APPLICATION = 'tinder_for_cats.chat.routing.application'
 # Application definition
 
 INSTALLED_APPS = [
+    # "daphne",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -86,7 +93,7 @@ REST_FRAMEWORK = {
         
     ],
     'DEFAULT_THROTTLE_RATES': {
-        'anon': '5/d',
+        'anon': '50/d',
         'user': '1000/day'
     },
     'DEFAULT_THROTTLE_CLASSES': [
@@ -172,9 +179,11 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Tehran'
 
 USE_I18N = True
+
+USE_L10N = True
 
 USE_TZ = True
 
